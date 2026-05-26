@@ -1,0 +1,942 @@
+/* ================= BACKGROUND ANIMATION ================= */
+
+.home-page {
+  min-height: 100vh;
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+  position: relative;
+  overflow: hidden;
+  background: #0b1220;
+}
+
+.bg-animation {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  background:
+    radial-gradient(circle at 20% 20%, #1e90ff33, transparent 30%),
+    radial-gradient(circle at 80% 30%, #00bcd433, transparent 30%),
+    radial-gradient(circle at 50% 80%, #2196f333, transparent 30%);
+
+  animation: moveBg 10s infinite alternate;
+
+  z-index: 0;
+}
+
+@keyframes moveBg {
+
+  0% {
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    transform: scale(1.2) translateY(-20px);
+  }
+
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 40px;
+
+  background: rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+  color: #4fc3f7;
+  cursor: pointer;
+}
+
+.nav-right {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  position: relative;
+}
+
+/* ================= HOVER GLOW ================= */
+.nav-btn:hover {
+  background: rgba(79,195,247,0.15);
+
+  box-shadow:
+    0 0 10px rgba(79,195,247,0.4),
+    0 0 20px rgba(79,195,247,0.25),
+    0 0 35px rgba(79,195,247,0.15);
+
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* ================= CLICK EFFECT ================= */
+.nav-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 8px rgba(79,195,247,0.3);
+}
+
+/* ================= AUTH BUTTON SPECIAL GLOW ================= */
+.nav-btn.auth {
+  border: 1px solid #4fc3f7;
+  box-shadow: 0 0 8px rgba(79,195,247,0.25);
+}
+
+/* stronger glow on hover for auth buttons */
+.nav-btn.auth:hover {
+  background: rgba(79,195,247,0.2);
+
+  box-shadow:
+    0 0 15px rgba(79,195,247,0.6),
+    0 0 30px rgba(79,195,247,0.35),
+    0 0 50px rgba(79,195,247,0.2);
+}
+
+/* ================= HERO LAYOUT ================= */
+
+.hero-layout {
+
+  position: relative;
+  z-index: 2;
+
+  max-width: 1500px;
+
+  margin: auto;
+
+  padding: 70px 40px;
+
+  display: flex;
+
+  gap: 30px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  flex: 2;
+}
+
+.hero-card {
+
+  height: 100%;
+
+  padding: 55px;
+
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero-badge {
+
+  display: inline-block;
+
+  padding: 8px 14px;
+
+  margin-bottom: 20px;
+
+  border-radius: 20px;
+
+  background: rgba(79,195,247,0.12);
+
+  border: 1px solid rgba(79,195,247,0.4);
+
+  color: #4fc3f7;
+
+  font-size: 13px;
+}
+
+.hero h1 {
+
+  font-size: 55px;
+
+  line-height: 1.2;
+
+  color: #4fc3f7;
+}
+
+.hero-desc {
+
+  margin-top: 18px;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  color: #cfd8dc;
+}
+
+/* ================= STATS ================= */
+
+.hero-stats {
+
+  display: flex;
+
+  gap: 20px;
+
+  margin-top: 35px;
+}
+
+.stat {
+
+  flex: 1;
+
+  padding: 22px;
+
+  border-radius: 18px;
+
+  background: rgba(255,255,255,0.08);
+
+  text-align: center;
+}
+
+.stat h3 {
+
+  margin: 0;
+
+  font-size: 28px;
+
+  color: #4fc3f7;
+}
+
+.stat p {
+  margin-top: 8px;
+  color: #cfd8dc;
+}
+
+/* ================= BUTTONS ================= */
+
+.buttons {
+  margin-top: 35px;
+}
+
+.btn {
+
+  padding: 15px 22px;
+
+  margin-right: 15px;
+
+  border-radius: 14px;
+
+  border: none;
+
+  cursor: pointer;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.btn.primary {
+  background: linear-gradient(90deg, #2196f3, #00bcd4);
+  color: white;
+
+  box-shadow: 0 0 15px rgba(33, 150, 243, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn.primary:hover {
+  box-shadow: 0 0 25px rgba(33, 150, 243, 0.8),
+              0 0 50px rgba(0, 188, 212, 0.4);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* secondary button glow (optional soft glow) */
+.btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: white;
+
+  transition: all 0.3s ease;
+}
+
+.btn.secondary:hover {
+  box-shadow: 0 0 20px rgba(255,255,255,0.15);
+  transform: translateY(-3px);
+}
+
+/* ================= ATS SECTION ================= */
+
+.ats-section {
+  flex: 1;
+}
+
+.ats-card {
+
+  height: 100%;
+
+  padding: 40px 30px;
+
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  text-align: center;
+}
+
+.ats-badge {
+
+  display: inline-block;
+
+  padding: 8px 14px;
+
+  margin-bottom: 20px;
+
+  border-radius: 20px;
+
+  background: rgba(79,195,247,0.12);
+
+  border: 1px solid rgba(79,195,247,0.4);
+
+  color: #4fc3f7;
+
+  font-size: 13px;
+}
+
+.ats-card h2 {
+
+  color: #4fc3f7;
+
+  margin-bottom: 15px;
+}
+
+.ats-text {
+
+  color: #cfd8dc;
+
+  line-height: 1.7;
+}
+
+/* ================= ATS UPLOAD ================= */
+
+.ats-upload {
+
+  width: 100%;
+
+  margin-top: 25px;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.08);
+
+  color: white;
+
+  border: none;
+}
+
+/* ================= ATS BUTTON ================= */
+
+/* ================= ATS BUTTON GLOW ================= */
+
+.ats-btn {
+  width: 100%;
+  margin-top: 20px;
+
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+
+  background: linear-gradient(90deg, #2196f3, #00bcd4);
+  color: white;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* glow effect */
+.ats-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+
+  box-shadow: 0 0 20px rgba(33,150,243,0.6),
+              0 0 40px rgba(0,188,212,0.4);
+}
+
+/* click effect */
+.ats-btn:active {
+  transform: scale(0.98);
+}
+
+/* ================= ATS RESULTS ================= */
+
+.ats-results {
+
+  margin-top: 30px;
+
+  padding: 25px;
+
+  border-radius: 18px;
+
+  background: rgba(255,255,255,0.06);
+
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ================= RESULT CIRCLE ================= */
+
+.ats-result-circle {
+
+  width: 220px;
+  height: 220px;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ats-result-inner {
+
+  width: 170px;
+  height: 170px;
+
+  border-radius: 50%;
+
+  background: #111827;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 40px;
+  font-weight: bold;
+
+  color: white;
+}
+
+.ats-status {
+
+  margin-top: 20px;
+
+  text-align: center;
+
+  color: #4fc3f7;
+
+  font-size: 17px;
+}
+
+/* ================= ATS KEYWORDS ================= */
+
+.ats-keywords {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.ats-skill {
+
+  padding: 8px 14px;
+
+  border-radius: 20px;
+
+  background: rgba(79,195,247,0.15);
+
+  border: 1px solid #4fc3f7;
+
+  font-size: 13px;
+
+  color: white;
+}
+
+/* ================= PANEL ================= */
+
+.panel {
+
+  position: relative;
+  z-index: 2;
+
+  margin: 30px;
+
+  padding: 30px;
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.07);
+}
+
+/* ================= AUTH ================= */
+
+.auth-modal {
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(0,0,0,0.7);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 999;
+}
+
+.auth-box {
+
+  position: relative;
+
+  width: 420px;
+
+  background: #111827;
+
+  padding: 35px;
+
+  border-radius: 22px;
+}
+
+.close-btn {
+
+  position: absolute;
+
+  right: 18px;
+  top: 18px;
+
+  background: transparent;
+  border: none;
+
+  color: white;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.switch-btn {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: white;
+
+  margin-top: 10px;
+}
+
+.switch-text {
+
+  text-align: center;
+
+  margin-top: 18px;
+
+  color: #94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+
+  .hero-layout {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .hero-layout {
+    padding: 30px 20px;
+  }
+
+  .hero-card,
+  .ats-card {
+    padding: 30px;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .ats-result-circle {
+    width: 180px;
+    height: 180px;
+  }
+
+  .ats-result-inner {
+    width: 140px;
+    height: 140px;
+    font-size: 30px;
+  }
+
+}
+
+
+/* ================= USER MENU FIX ================= */
+
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* avatar circle */
+.user-avatar {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(90deg, #2196f3, #00bcd4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+  color: white;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+
+  box-shadow: 0 0 10px rgba(79,195,247,0.3);
+}
+
+/* avatar glow hover */
+.user-avatar:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 15px rgba(79,195,247,0.6),
+    0 0 30px rgba(0,188,212,0.3);
+}
+
+/* dropdown menu */
+.dropdown {
+  position: absolute;
+
+  top: 55px;
+  right: 0;
+
+  width: 180px;
+
+  background: rgba(17, 24, 39, 0.95);
+  backdrop-filter: blur(10px);
+
+  border-radius: 14px;
+
+  padding: 12px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+
+  z-index: 999;
+}
+
+/* username */
+.username {
+  color: #4fc3f7;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* dropdown buttons */
+.dropdown-btn {
+  width: 100%;
+
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+
+  color: white;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  border-radius: 8px;
+
+  transition: 0.3s;
+}
+
+.dropdown-btn:hover {
+  background: rgba(79,195,247,0.15);
+  box-shadow: 0 0 10px rgba(79,195,247,0.2);
+}
+
+/* logout special */
+.dropdown-btn.logout {
+  color: #ff4d4d;
+}
+
+.dropdown-btn.logout:hover {
+  background: rgba(255,77,77,0.15);
+  box-shadow: 0 0 10px rgba(255,77,77,0.3);
+}
+
+
+/* ================= ABOUT SECTION ================= */
+
+.about-section {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 60px 20px;
+}
+
+.about-card {
+  max-width: 900px;
+
+  padding: 50px;
+
+  border-radius: 28px;
+
+  background: rgba(255,255,255,0.08);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+
+  text-align: center;
+}
+
+.about-badge {
+  display: inline-block;
+
+  padding: 8px 14px;
+
+  margin-bottom: 20px;
+
+  border-radius: 20px;
+
+  background: rgba(79,195,247,0.12);
+
+  border: 1px solid rgba(79,195,247,0.4);
+
+  color: #4fc3f7;
+
+  font-size: 13px;
+}
+
+.about-card h2 {
+  color: #4fc3f7;
+
+  font-size: 42px;
+
+  margin-bottom: 20px;
+}
+
+.about-desc {
+  color: #cfd8dc;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  max-width: 750px;
+
+  margin: 0 auto 30px auto;
+}
+
+/* FEATURES */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 15px;
+
+  margin: 30px 0;
+}
+
+.about-item {
+  padding: 15px;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.06);
+
+  color: white;
+
+  text-align: left;
+
+  font-size: 15px;
+}
+
+/* ACTION BUTTONS */
+
+.about-actions {
+  margin-top: 25px;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+}
+
+.about-btn {
+  padding: 14px 22px;
+
+  border-radius: 14px;
+  border: none;
+
+  cursor: pointer;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+
+  position: relative;
+}
+
+/* ================= PRIMARY BUTTON GLOW ================= */
+.about-btn.primary {
+  background: linear-gradient(90deg, #2196f3, #00bcd4);
+  color: white;
+
+  box-shadow: 0 0 10px rgba(33,150,243,0.3);
+}
+
+/* hover glow */
+.about-btn.primary:hover {
+  transform: translateY(-3px) scale(1.05);
+
+  box-shadow:
+    0 0 20px rgba(33,150,243,0.6),
+    0 0 40px rgba(0,188,212,0.4);
+}
+
+/* ================= SECONDARY BUTTON ================= */
+.about-btn.secondary {
+  background: rgba(255,255,255,0.1);
+  color: white;
+
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* soft glow hover */
+.about-btn.secondary:hover {
+  transform: translateY(-3px) scale(1.03);
+
+  box-shadow:
+    0 0 15px rgba(255,255,255,0.15),
+    0 0 25px rgba(79,195,247,0.2);
+}
+
+/* ================= CLICK EFFECT ================= */
+.about-btn:active {
+  transform: scale(0.97);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .about-card {
+    padding: 30px;
+  }
+
+  .about-card h2 {
+    font-size: 30px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-actions {
+    flex-direction: column;
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(33,150,243,0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(33,150,243,0.8),
+                0 0 40px rgba(0,188,212,0.4);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(33,150,243,0.4);
+  }
+}
+
+.btn.primary {
+  animation: glowPulse 2.5s infinite;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(79,195,247,0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(79,195,247,0.6);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(79,195,247,0.3);
+  }
+}
+
+.ats-btn {
+  animation: glowPulse 2.5s infinite;
+}

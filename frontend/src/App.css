@@ -1,0 +1,108 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", sans-serif;
+  background: #0b1220;
+  color: white;
+}
+
+/* ROOT APP */
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* ================= AUTH ================= */
+.auth-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  background: radial-gradient(circle at top, #1e3a8a, #0b1220);
+}
+
+.auth-toggle button {
+  margin: 10px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.auth-toggle button:hover {
+  background: #1d4ed8;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: rgba(17, 24, 39, 0.9);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+
+.nav-actions button {
+  margin-left: 10px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+}
+
+.nav-actions button:hover {
+  background: #1d4ed8;
+}
+
+/* BODY */
+.dashboard-body {
+  flex: 1;
+  padding: 30px;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+/* CARD */
+.card {
+  background: #1f2937;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
