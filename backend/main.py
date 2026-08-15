@@ -48,6 +48,7 @@ Base.metadata.create_all(bind=engine)
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://postgresql://quick_job_finder_user:k9n1dD5KNkvuteXqXk12bPYj4PloIKPw@dpg-da07qojl550s73crdnb0-a/quick_job_finder",
 ]
 
 
