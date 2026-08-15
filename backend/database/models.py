@@ -3,19 +3,50 @@ from sqlalchemy import Column, Integer, String, Text, Float
 from backend.database.db import Base
 
 
+# =========================================================
+# USER
+# =========================================================
+
 class User(Base):
+
     __tablename__ = "users"
 
-    id = Column(Integer, primary_key=True)
-    username = Column(String, unique=True)
-    password = Column(String)
-    role = Column(String)  # employer / candidate
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
+    username = Column(
+        String,
+        unique=True,
+        nullable=False
+    )
+
+    password = Column(
+        String,
+        nullable=False
+    )
+
+    role = Column(
+        String,
+        nullable=False
+    )
+
+
+# =========================================================
+# JOB
+# =========================================================
 
 class Job(Base):
+
     __tablename__ = "jobs"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
     company = Column(String)
 
@@ -42,10 +73,19 @@ class Job(Base):
     user_id = Column(Integer)
 
 
+# =========================================================
+# CANDIDATE CV
+# =========================================================
+
 class CandidateCV(Base):
+
     __tablename__ = "candidate_cvs"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
     user_id = Column(Integer)
 
@@ -60,10 +100,19 @@ class CandidateCV(Base):
     embedding = Column(Text)
 
 
+# =========================================================
+# APPLICATION
+# =========================================================
+
 class Application(Base):
+
     __tablename__ = "applications"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
     job_id = Column(Integer)
 
@@ -73,4 +122,7 @@ class Application(Base):
 
     match_reason = Column(Text)
 
-    status = Column(String, default="PENDING")
+    status = Column(
+        String,
+        default="PENDING"
+    )

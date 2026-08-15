@@ -50,7 +50,7 @@
 
 .navbar {
   position: relative;
-  z-index: 2;
+  z-index: 1000;
 
   display: flex;
   justify-content: space-between;
@@ -691,7 +691,7 @@
 
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 
-  z-index: 999;
+  z-index: 1100;
 }
 
 /* username */

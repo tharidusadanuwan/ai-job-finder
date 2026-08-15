@@ -241,32 +241,31 @@ export default function HomePage() {
   // ============================================================
 
   const logout = () => {
+  // Clear browser authentication data
+  localStorage.removeItem("token");
+  localStorage.removeItem("username");
+  localStorage.removeItem("role");
+  localStorage.removeItem("user_id");
 
-    setToken(null);
+  // Clear React authentication state
+  setToken(null);
+  setUsername("User");
 
-    localStorage.removeItem(
-      "token"
-    );
+  // Close user menu
+  setMenuOpen(false);
 
-    localStorage.removeItem(
-      "username"
-    );
+  // Close authentication modal if open
+  setAuthView(null);
 
-    localStorage.removeItem(
-      "role"
-    );
+  // Return to home page
+  setView("home");
 
-    localStorage.removeItem(
-      "user_id"
-    );
-
-    setUsername("User");
-
-    setView("home");
-
-    setMenuOpen(false);
-
-  };
+  // Scroll to top
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+};
 
   // ============================================================
   // NAVIGATION
@@ -526,11 +525,11 @@ export default function HomePage() {
                   {/* LOGOUT */}
 
                   <button
-                    className="dropdown-btn logout"
-                    onClick={logout}
-                  >
-                    Logout
-                  </button>
+  className="dropdown-btn logout"
+  onClick={logout}
+>
+  Logout
+</button>
 
                 </div>
 

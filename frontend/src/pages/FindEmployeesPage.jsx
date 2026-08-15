@@ -2,11 +2,12 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 
 import "../styles/uploadcv-jobresults.css";
-import { useNavigate } from "react-router-dom";
 
 export default function FindEmployeesPage({ setView }) {
 
-  // ================= STATES =================
+  // ============================================================
+  // STATES
+  // ============================================================
 
   const [file, setFile] = useState(null);
 
@@ -22,11 +23,12 @@ export default function FindEmployeesPage({ setView }) {
 
   const [userId, setUserId] = useState(null);
 
-  const navigate = useNavigate();
 
-  // ================= GET USER ID =================
+  // ============================================================
+  // GET USER ID FROM LOCAL STORAGE
+  // ============================================================
 
-  useEffect(() => {
+  const getStoredUserId = () => {
 
     const storedUserId =
       localStorage.getItem("user_id");
@@ -37,109 +39,236 @@ export default function FindEmployeesPage({ setView }) {
     );
 
     if (
-      storedUserId &&
-      storedUserId !== "undefined"
+      !storedUserId ||
+      storedUserId === "undefined" ||
+      storedUserId === "null"
     ) {
 
+      return null;
+
+    }
+
+    return storedUserId;
+  };
+
+
+  // ============================================================
+  // LOAD USER ID
+  // ============================================================
+
+  useEffect(() => {
+
+    const storedUserId =
+      getStoredUserId();
+
+    if (storedUserId) {
+
       setUserId(storedUserId);
+
+    } else {
+
+      setUserId(null);
 
     }
 
   }, []);
 
-  // ================= LOAD JOBS =================
+
+  // ============================================================
+  // LOAD JOBS WHEN USER ID IS AVAILABLE
+  // ============================================================
 
   useEffect(() => {
 
     if (userId) {
 
-      fetchJobs();
+      fetchJobs(userId);
 
     }
 
   }, [userId]);
 
-  // ================= FETCH USER JOBS =================
 
-  const fetchJobs = async () => {
+  // ============================================================
+  // FETCH USER JOBS
+  // ============================================================
+
+  const fetchJobs = async (currentUserId = null) => {
+
+    const id =
+      currentUserId ||
+      userId ||
+      getStoredUserId();
+
+    // --------------------------------------------
+    // USER ID CHECK
+    // --------------------------------------------
+
+    if (!id) {
+
+      console.log(
+        "Cannot fetch jobs: user_id not found."
+      );
+
+      setJobs([]);
+
+      return;
+
+    }
 
     try {
 
-      const res = await axios.get(
-        `http://127.0.0.1:8000/jobs/all-jobs/${userId}`
+      console.log(
+        "FETCHING JOBS FOR USER:",
+        id
       );
 
-      // ================= SORT OPEN JOBS FIRST =================
+      const res =
+        await axios.get(
+          `http://127.0.0.1:8000/jobs/all-jobs/${id}`
+        );
+
+      console.log(
+        "USER JOBS RESPONSE:",
+        res.data
+      );
+
+      // ========================================================
+      // SORT OPEN JOBS FIRST
+      // ========================================================
+
+      const jobsData =
+        Array.isArray(res.data)
+          ? res.data
+          : [];
 
       const sortedJobs =
-        res.data.sort((a, b) => {
+        [...jobsData].sort((a, b) => {
 
           if (
             a.status?.toLowerCase() === "open" &&
             b.status?.toLowerCase() !== "open"
           ) {
+
             return -1;
+
           }
 
           if (
             a.status?.toLowerCase() !== "open" &&
             b.status?.toLowerCase() === "open"
           ) {
+
             return 1;
+
           }
 
           return 0;
+
         });
 
       setJobs(sortedJobs);
 
     } catch (err) {
 
-      console.log(err);
+      console.error(
+        "FETCH JOBS ERROR:",
+        err
+      );
+
+      console.error(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
+
     }
+
   };
 
-  // ================= POST JOB =================
+
+  // ============================================================
+  // POST JOB
+  // ============================================================
 
   const uploadJob = async () => {
 
-    // ================= LOGIN CHECK =================
+    // ========================================================
+    // ALWAYS GET THE LATEST USER ID
+    // ========================================================
 
-    if (!userId) {
+    const currentUserId =
+      getStoredUserId();
 
-      alert("Please login again");
+    console.log(
+      "POST JOB USER ID:",
+      currentUserId
+    );
+
+
+    // ========================================================
+    // LOGIN CHECK
+    // ========================================================
+
+    if (!currentUserId) {
+
+      alert(
+        "Please login again"
+      );
 
       return;
+
     }
 
-    // ================= COMPANY CHECK =================
 
-    if (!company) {
+    // ========================================================
+    // COMPANY CHECK
+    // ========================================================
 
-      alert("Please enter company name");
+    if (!company.trim()) {
+
+      alert(
+        "Please enter company name"
+      );
 
       return;
+
     }
 
-    // ================= DESCRIPTION CHECK =================
 
-    if (!description && !file) {
+    // ========================================================
+    // DESCRIPTION / FILE CHECK
+    // ========================================================
+
+    if (
+      !description.trim() &&
+      !file
+    ) {
 
       alert(
         "Please upload file or add description"
       );
 
       return;
+
     }
+
 
     try {
 
       setLoading(true);
 
+
+      // ======================================================
+      // FORM DATA
+      // ======================================================
+
       const formData =
         new FormData();
 
-      // ================= FILE =================
+
+      // ======================================================
+      // FILE
+      // ======================================================
 
       if (file) {
 
@@ -147,47 +276,92 @@ export default function FindEmployeesPage({ setView }) {
           "file",
           file
         );
+
       }
 
-      // ================= COMPANY =================
+
+      // ======================================================
+      // COMPANY
+      // ======================================================
 
       formData.append(
         "company",
-        company
+        company.trim()
       );
 
-      // ================= DESCRIPTION =================
+
+      // ======================================================
+      // DESCRIPTION
+      // ======================================================
 
       formData.append(
         "description",
-        description
+        description.trim()
       );
 
-      // ================= USER ID =================
+
+      // ======================================================
+      // USER ID
+      // ======================================================
 
       formData.append(
         "user_id",
-        userId
+        currentUserId
       );
 
-      // ================= API =================
 
-      await axios.post(
-        "http://127.0.0.1:8000/jobs/add-job",
-        formData,
+      // ======================================================
+      // DEBUG
+      // ======================================================
+
+      console.log(
+        "POSTING JOB:",
         {
-          headers: {
-            "Content-Type":
-              "multipart/form-data"
-          }
+          company: company.trim(),
+          description: description.trim(),
+          user_id: currentUserId,
+          file: file
+            ? file.name
+            : null
         }
       );
 
-      alert("Job posted successfully!");
 
-      fetchJobs();
+      // ======================================================
+      // API REQUEST
+      // ======================================================
 
-      // ================= CLEAR FORM =================
+      const response =
+        await axios.post(
+          "http://127.0.0.1:8000/jobs/add-job",
+          formData,
+          {
+            headers: {
+              "Content-Type":
+                "multipart/form-data"
+            }
+          }
+        );
+
+
+      console.log(
+        "POST JOB RESPONSE:",
+        response.data
+      );
+
+
+      // ======================================================
+      // SUCCESS
+      // ======================================================
+
+      alert(
+        "Job posted successfully!"
+      );
+
+
+      // ======================================================
+      // CLEAR FORM
+      // ======================================================
 
       setCompany("");
 
@@ -195,19 +369,60 @@ export default function FindEmployeesPage({ setView }) {
 
       setFile(null);
 
+
+      // ======================================================
+      // REFRESH JOBS
+      // ======================================================
+
+      await fetchJobs(
+        currentUserId
+      );
+
     } catch (err) {
 
-      console.log(err);
+      console.error(
+        "POST JOB ERROR:",
+        err
+      );
 
-      alert("Failed to post job");
+      console.error(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
+
+
+      // ======================================================
+      // BETTER ERROR MESSAGE
+      // ======================================================
+
+      if (
+        err.response?.data?.detail
+      ) {
+
+        alert(
+          err.response.data.detail
+        );
+
+      } else {
+
+        alert(
+          "Failed to post job"
+        );
+
+      }
 
     } finally {
 
       setLoading(false);
+
     }
+
   };
 
-  // ================= DELETE JOB =================
+
+  // ============================================================
+  // DELETE JOB
+  // ============================================================
 
   const deleteJob = async (id) => {
 
@@ -217,32 +432,75 @@ export default function FindEmployeesPage({ setView }) {
         `http://127.0.0.1:8000/jobs/delete-job/${id}`
       );
 
-      fetchJobs();
 
-      if (selectedJob?.id === id) {
+      // Refresh jobs
+
+      const currentUserId =
+        getStoredUserId();
+
+      await fetchJobs(
+        currentUserId
+      );
+
+
+      // Close popup if deleted job
+      // was currently selected
+
+      if (
+        selectedJob?.id === id
+      ) {
 
         setSelectedJob(null);
+
       }
 
     } catch (err) {
 
-      console.log(err);
+      console.error(
+        "DELETE JOB ERROR:",
+        err
+      );
+
+      console.error(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
+
+      alert(
+        err.response?.data?.detail ||
+        "Failed to delete job"
+      );
+
     }
+
   };
 
-  // ================= COUNTS =================
 
-  const totalJobs = jobs.length;
+  // ============================================================
+  // COUNTS
+  // ============================================================
 
-  const openJobs = jobs.filter(
-    (job) =>
-      job.status?.toLowerCase() === "open"
-  ).length;
+  const totalJobs =
+    jobs.length;
 
-  const closedJobs = jobs.filter(
-    (job) =>
-      job.status?.toLowerCase() === "closed"
-  ).length;
+
+  const openJobs =
+    jobs.filter(
+      (job) =>
+        job.status?.toLowerCase() === "open"
+    ).length;
+
+
+  const closedJobs =
+    jobs.filter(
+      (job) =>
+        job.status?.toLowerCase() === "closed"
+    ).length;
+
+
+  // ============================================================
+  // RENDER
+  // ============================================================
 
   return (
 
@@ -250,11 +508,17 @@ export default function FindEmployeesPage({ setView }) {
 
       <div className="employees-layout">
 
-        {/* ================= LEFT SIDE ================= */}
+
+        {/* ====================================================
+            LEFT SIDE
+        ==================================================== */}
 
         <div className="left-side">
 
-          {/* ================= POST JOB ================= */}
+
+          {/* ==================================================
+              POST JOB
+          ================================================== */}
 
           <div className="upload-section">
 
@@ -262,10 +526,16 @@ export default function FindEmployeesPage({ setView }) {
               Post a New Job 🧑‍💼
             </h2>
 
+
             <p className="upload-subtitle">
+
               Upload PDF/DOCX or paste
               job description
+
             </p>
+
+
+            {/* COMPANY */}
 
             <input
               type="text"
@@ -279,6 +549,9 @@ export default function FindEmployeesPage({ setView }) {
               className="job-input"
             />
 
+
+            {/* DESCRIPTION */}
+
             <textarea
               placeholder="Paste Job Description..."
               value={description}
@@ -290,28 +563,40 @@ export default function FindEmployeesPage({ setView }) {
               className="job-textarea"
             />
 
+
+            {/* FILE */}
+
             <input
               type="file"
               accept=".pdf,.doc,.docx"
               onChange={(e) =>
                 setFile(
-                  e.target.files[0]
+                  e.target.files?.[0] ||
+                  null
                 )
               }
             />
+
+
+            {/* POST BUTTON */}
 
             <button
               onClick={uploadJob}
               disabled={loading}
             >
+
               {loading
                 ? "AI Processing..."
                 : "Post Job"}
+
             </button>
 
           </div>
 
-          {/* ================= OVERALL ================= */}
+
+          {/* ==================================================
+              OVERALL STATS
+          ================================================== */}
 
           <div className="overall-section">
 
@@ -319,7 +604,11 @@ export default function FindEmployeesPage({ setView }) {
               Overall Stats 📊
             </h2>
 
+
             <div className="overall-grid">
+
+
+              {/* TOTAL */}
 
               <div className="overall-card">
 
@@ -333,6 +622,9 @@ export default function FindEmployeesPage({ setView }) {
 
               </div>
 
+
+              {/* OPEN */}
+
               <div className="overall-card open">
 
                 <h3>
@@ -344,6 +636,9 @@ export default function FindEmployeesPage({ setView }) {
                 </p>
 
               </div>
+
+
+              {/* CLOSED */}
 
               <div className="overall-card closed">
 
@@ -357,13 +652,18 @@ export default function FindEmployeesPage({ setView }) {
 
               </div>
 
+
             </div>
 
           </div>
 
+
         </div>
 
-        {/* ================= RIGHT SIDE ================= */}
+
+        {/* ====================================================
+            RIGHT SIDE
+        ==================================================== */}
 
         <div className="right-side">
 
@@ -373,10 +673,13 @@ export default function FindEmployeesPage({ setView }) {
               Your Posted Jobs 📋
             </h2>
 
+
             {jobs.length === 0 ? (
 
               <p className="empty-text">
+
                 No jobs posted yet
+
               </p>
 
             ) : (
@@ -391,11 +694,15 @@ export default function FindEmployeesPage({ setView }) {
                   }
                 >
 
+
+                  {/* JOB TOP */}
+
                   <div className="job-top">
 
                     <h3>
                       {job.job_title}
                     </h3>
+
 
                     <span
                       className={
@@ -404,16 +711,28 @@ export default function FindEmployeesPage({ setView }) {
                           : "status-badge closed"
                       }
                     >
+
                       {job.status}
+
                     </span>
 
                   </div>
 
+
+                  {/* JOB BOTTOM */}
+
                   <div className="job-bottom">
 
                     <p>
-                      {job.application_count || 0} Applications
+
+                      {job.application_count || 0}
+                      {" "}
+                      Applications
+
                     </p>
+
+
+                    {/* DELETE */}
 
                     <button
                       className="delete-btn"
@@ -421,14 +740,19 @@ export default function FindEmployeesPage({ setView }) {
 
                         e.stopPropagation();
 
-                        deleteJob(job.id);
+                        deleteJob(
+                          job.id
+                        );
 
                       }}
                     >
+
                       Delete
+
                     </button>
 
                   </div>
+
 
                 </div>
 
@@ -442,13 +766,20 @@ export default function FindEmployeesPage({ setView }) {
 
       </div>
 
-      {/* ================= POPUP ================= */}
+
+      {/* ======================================================
+          POPUP
+      ====================================================== */}
 
       {selectedJob && (
 
         <div className="popup-overlay">
 
+
           <div className="popup-card">
+
+
+            {/* CLOSE */}
 
             <button
               className="close-popup"
@@ -459,38 +790,89 @@ export default function FindEmployeesPage({ setView }) {
               ✖
             </button>
 
+
+            {/* TITLE */}
+
             <h2>
               {selectedJob.job_title}
             </h2>
 
+
+            {/* DETAILS */}
+
             <div className="popup-details">
 
               <p>
-                <strong>Company:</strong>{" "}
+
+                <strong>
+                  Company:
+                </strong>
+
+                {" "}
+
                 {selectedJob.company}
+
               </p>
 
-              <p>
-                <strong>Experience:</strong>{" "}
-                {selectedJob.experience || "Not specified"}
-              </p>
 
               <p>
-                <strong>Salary:</strong>{" "}
-                {selectedJob.salary || "Not specified"}
+
+                <strong>
+                  Experience:
+                </strong>
+
+                {" "}
+
+                {selectedJob.experience ||
+                  "Not specified"}
+
               </p>
 
+
               <p>
-                <strong>Status:</strong>{" "}
+
+                <strong>
+                  Salary:
+                </strong>
+
+                {" "}
+
+                {selectedJob.salary ||
+                  "Not specified"}
+
+              </p>
+
+
+              <p>
+
+                <strong>
+                  Status:
+                </strong>
+
+                {" "}
+
                 {selectedJob.status}
+
               </p>
 
+
               <p>
-                <strong>Location:</strong>{" "}
-                {selectedJob.location || "Remote"}
+
+                <strong>
+                  Location:
+                </strong>
+
+                {" "}
+
+                {selectedJob.location ||
+                  "Remote"}
+
               </p>
 
             </div>
+
+
+            {/* DESCRIPTION */}
 
             <div className="description-box">
 
@@ -498,39 +880,55 @@ export default function FindEmployeesPage({ setView }) {
 
             </div>
 
+
+            {/* SKILLS */}
+
             <div className="skills-wrap">
 
               {selectedJob.skills
                 ?.split(",")
-                .map((skill, index) => (
+                .map(
+                  (skill, index) => (
 
-                  <span
-                    key={index}
-                    className="skill-tag"
-                  >
-                    {skill}
-                  </span>
+                    <span
+                      key={index}
+                      className="skill-tag"
+                    >
 
-                ))}
+                      {skill}
+
+                    </span>
+
+                  )
+                )}
 
             </div>
+
 
             <br />
 
 
-                <button
-  className="application-btn"
-  onClick={() => {
-    localStorage.setItem(
-      "selected_job_id",
-      selectedJob.id
-    );
+            {/* VIEW APPLICATIONS */}
 
-    setView("applications");
-  }}
->
-  View Applications
-</button>
+            <button
+              className="application-btn"
+              onClick={() => {
+
+                localStorage.setItem(
+                  "selected_job_id",
+                  selectedJob.id
+                );
+
+                setView(
+                  "applications"
+                );
+
+              }}
+            >
+
+              View Applications
+
+            </button>
 
 
           </div>
@@ -540,5 +938,7 @@ export default function FindEmployeesPage({ setView }) {
       )}
 
     </div>
+
   );
+
 }
