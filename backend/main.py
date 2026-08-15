@@ -10,6 +10,7 @@ from backend.auth.auth_routes import router as auth_router
 from backend.routes.cv_upload import router as cv_router
 from backend.routes.job_routes import router as job_router
 from backend.routes.ats_routes import router as ats_router
+from backend.routes.cv_routes import router as cv_builder_router
 
 # ================= CREATE APP =================
 app = FastAPI()
@@ -42,6 +43,9 @@ app.include_router(job_router)
 
 #ATS CHECKER
 app.include_router(ats_router)
+
+# AI CV BUILDER
+app.include_router(cv_builder_router)
 
 # ================= ROOT =================
 @app.get("/")

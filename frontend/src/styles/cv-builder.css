@@ -1,0 +1,580 @@
+/* =========================================================
+   CV BUILDER PAGE
+========================================================= */
+
+.cv-builder-page {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f4f6f8;
+  color: #17202a;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.cv-builder-header {
+  max-width: 1450px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cv-builder-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #e8f1ff;
+  color: #1769e0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cv-builder-header h1 {
+  margin: 10px 0 5px;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.cv-builder-header p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.cv-builder-layout {
+  max-width: 1450px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(500px, 1fr) minmax(500px, 0.9fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.cv-form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cv-preview-column {
+  position: sticky;
+  top: 20px;
+}
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.cv-form-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.form-section-title > span {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: #eef4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.form-section-title h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.form-section-title p {
+  margin: 4px 0 0;
+  color: #7b8490;
+  font-size: 13px;
+}
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.form-group input,
+.form-group textarea,
+.skill-input-row input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d9dee5;
+  border-radius: 9px;
+  padding: 12px 13px;
+  font-size: 14px;
+  outline: none;
+  background: #ffffff;
+  color: #1f2937;
+  transition: 0.2s;
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.skill-input-row input:focus {
+  border-color: #1769e0;
+  box-shadow: 0 0 0 3px rgba(23, 105, 224, 0.08);
+}
+
+/* =========================================================
+   REPEATABLE ITEMS
+========================================================= */
+
+.repeatable-form {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  background: #fafbfc;
+}
+
+.repeatable-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.repeatable-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.remove-btn {
+  border: none;
+  background: #fff0f0;
+  color: #dc2626;
+  border-radius: 7px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.remove-btn:hover {
+  background: #fee2e2;
+}
+
+.add-item-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed #1769e0;
+  background: #f5f9ff;
+  color: #1769e0;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.add-item-btn:hover {
+  background: #eaf2ff;
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.skill-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.add-skill-btn {
+  min-width: 80px;
+  border: none;
+  border-radius: 9px;
+  background: #1769e0;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-skill-btn:hover {
+  background: #1257bd;
+}
+
+.builder-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.builder-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #eaf2ff;
+  color: #1558b0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.builder-skill-tag button {
+  border: none;
+  background: transparent;
+  color: #1558b0;
+  cursor: pointer;
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* =========================================================
+   AI GENERATION
+========================================================= */
+
+.ai-generate-box {
+  background: linear-gradient(
+    135deg,
+    #111827,
+    #1e293b
+  );
+
+  color: white;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.ai-generate-box h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.ai-generate-box p {
+  margin: 0 0 20px;
+  color: #cbd5e1;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.generate-ai-btn {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  background: #ffffff;
+  color: #111827;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.generate-ai-btn:hover {
+  transform: translateY(-1px);
+}
+
+.generate-ai-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-success {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #86efac;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* =========================================================
+   CV PREVIEW
+========================================================= */
+
+.preview-wrapper {
+  background: #dfe3e8;
+  padding: 25px;
+  border-radius: 16px;
+  overflow: auto;
+  max-height: calc(100vh - 40px);
+}
+
+.cv-preview {
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 22mm 18mm;
+  background: white;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================
+   CV HEADER
+========================================================= */
+
+.cv-header {
+  border-bottom: 2px solid #1f2937;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.cv-header h1 {
+  margin: 0;
+  font-size: 29px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cv-job-title {
+  margin: 5px 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cv-contact,
+.cv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 10.5px;
+  color: #444;
+}
+
+.cv-links {
+  margin-top: 5px;
+}
+
+/* =========================================================
+   CV SECTIONS
+========================================================= */
+
+.cv-section {
+  margin-top: 19px;
+}
+
+.cv-section h2 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #222;
+  padding-bottom: 5px;
+  margin: 0 0 10px;
+}
+
+.cv-section p {
+  font-size: 11px;
+  line-height: 1.55;
+  margin: 5px 0;
+}
+
+.cv-skills {
+  line-height: 1.7 !important;
+}
+
+.cv-item {
+  margin-bottom: 15px;
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.cv-item-header h3 {
+  margin: 0 0 3px;
+  font-size: 12.5px;
+}
+
+.cv-item-header strong {
+  font-size: 11px;
+}
+
+.cv-item-header > span {
+  white-space: nowrap;
+  font-size: 10px;
+  color: #555;
+}
+
+.project-link {
+  font-size: 10px !important;
+}
+
+/* =========================================================
+   DOWNLOAD BUTTONS
+========================================================= */
+
+.download-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.download-buttons button {
+  flex: 1;
+  border: none;
+  border-radius: 9px;
+  padding: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.download-pdf-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.download-pdf-btn:hover {
+  background: #b91c1c;
+}
+
+.download-word-btn {
+  background: #1769e0;
+  color: white;
+}
+
+.download-word-btn:hover {
+  background: #1257bd;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+  .cv-builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-preview-column {
+    position: static;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .cv-builder-page {
+    padding: 20px 12px;
+  }
+
+  .cv-builder-header h1 {
+    font-size: 27px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .cv-preview {
+    width: 100%;
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .preview-wrapper {
+    padding: 10px;
+  }
+
+  .download-buttons {
+    flex-direction: column;
+  }
+
+  /* =========================================================
+   CV BUILDER - CLICK / INPUT FIX
+   ========================================================= */
+
+.cv-builder-page {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+/* Main CV builder content must receive mouse events */
+.cv-builder-layout {
+  position: relative;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+/* Form column */
+.cv-form-column {
+  position: relative;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+/* Every form card */
+.cv-form-card {
+  position: relative;
+  z-index: 40;
+  pointer-events: auto;
+}
+
+/* Inputs and textareas must be clickable */
+.cv-form-card input,
+.cv-form-card textarea,
+.cv-form-card select,
+.cv-form-card button {
+  position: relative;
+  z-index: 50;
+  pointer-events: auto;
+}
+
+/* Make sure labels don't create strange overlay behavior */
+.cv-form-card label {
+  pointer-events: none;
+}
+
+}

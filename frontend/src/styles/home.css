@@ -1,3 +1,13 @@
+/* =========================================================
+   MAIN CONTENT LAYER
+   Keeps all page content above the animated background
+   ========================================================= */
+
+.container {
+  position: relative;
+  z-index: 2;
+}
+
 /* ================= BACKGROUND ANIMATION ================= */
 
 .home-page {
@@ -17,7 +27,7 @@
   background:
     radial-gradient(circle at 20% 20%, #1e90ff33, transparent 30%),
     radial-gradient(circle at 80% 30%, #00bcd433, transparent 30%),
-    radial-gradient(circle at 50% 80%, #2196f333, transparent 30%);
+    radial-gradient(circle at 50% 80%, #a963f833, transparent 30%);
 
   animation: moveBg 10s infinite alternate;
 
@@ -886,6 +896,702 @@
 /* ================= CLICK EFFECT ================= */
 .about-btn:active {
   transform: scale(0.97);
+}
+
+
+/* =========================================================
+   AI CV BUILDER HOME SECTION
+   ========================================================= */
+
+.ai-cv-builder-section {
+
+  width: 100%;
+
+  margin-top: 40px;
+
+  margin-bottom: 50px;
+
+  padding: 0 10px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MAIN CARD
+   ========================================================= */
+
+.ai-cv-builder-card {
+
+  position: relative;
+
+  width: 100%;
+
+  max-width: 1450px;
+
+  margin: 0 auto;
+
+  min-height: 360px;
+
+  padding: 55px 60px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 50px;
+
+  overflow: hidden;
+
+  border-radius: 30px;
+
+  border: 1px solid rgba(168, 85, 247, 0.35);
+
+  background:
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(168, 85, 247, 0.30),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(124, 58, 237, 0.20),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(30, 15, 55, 0.96),
+      rgba(20, 10, 40, 0.96)
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.35),
+    0 0 50px rgba(139, 92, 246, 0.10);
+
+  backdrop-filter: blur(18px);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+.ai-cv-builder-card:hover {
+
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 70px rgba(139, 92, 246, 0.18);
+}
+
+
+/* =========================================================
+   DECORATIVE GLOW
+   ========================================================= */
+
+.ai-cv-builder-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+
+  height: 300px;
+
+  top: -150px;
+
+  right: 250px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(168, 85, 247, 0.12);
+
+  filter: blur(50px);
+
+  pointer-events: none;
+}
+
+
+.ai-cv-builder-card::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+
+  height: 220px;
+
+  bottom: -120px;
+
+  left: 100px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(124, 58, 237, 0.15);
+
+  filter: blur(45px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
+
+.ai-cv-builder-content {
+
+  position: relative;
+
+  z-index: 2;
+
+  flex: 1;
+
+  max-width: 720px;
+}
+
+
+/* =========================================================
+   BADGE
+   ========================================================= */
+
+.ai-cv-builder-badge {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 17px;
+
+  margin-bottom: 20px;
+
+  border-radius: 30px;
+
+  color: #d8b4fe;
+
+  background:
+    rgba(168, 85, 247, 0.14);
+
+  border:
+    1px solid rgba(168, 85, 247, 0.35);
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.08);
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.ai-cv-builder-content h2 {
+
+  margin: 0 0 18px;
+
+  color: #ffffff;
+
+  font-size: clamp(30px, 4vw, 48px);
+
+  line-height: 1.15;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.ai-cv-builder-content > p {
+
+  margin: 0;
+
+  max-width: 680px;
+
+  color: #cbd5e1;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+
+.ai-cv-builder-features {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 25px;
+
+  margin-bottom: 28px;
+}
+
+
+.ai-cv-builder-features span {
+
+  padding: 8px 13px;
+
+  border-radius: 20px;
+
+  color: #e9d5ff;
+
+  background:
+    rgba(168, 85, 247, 0.10);
+
+  border:
+    1px solid rgba(168, 85, 247, 0.25);
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
+.ai-cv-builder-btn {
+
+  position: relative;
+
+  z-index: 3;
+
+  padding: 15px 26px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #9333ea,
+      #7c3aed
+    );
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.35);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.ai-cv-builder-btn:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 15px 35px rgba(124, 58, 237, 0.50);
+}
+
+
+.ai-cv-builder-btn:active {
+
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   RIGHT CV VISUAL
+   ========================================================= */
+
+.ai-cv-builder-visual {
+
+  position: relative;
+
+  z-index: 2;
+
+  width: 360px;
+
+  min-width: 360px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+}
+
+
+/* =========================================================
+   CV DOCUMENT
+   ========================================================= */
+
+.cv-document {
+
+  position: relative;
+
+  width: 260px;
+
+  min-height: 320px;
+
+  padding: 25px;
+
+  box-sizing: border-box;
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #ffffff,
+      #f5f3ff
+    );
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(168, 85, 247, 0.18);
+
+  transform:
+    rotate(3deg);
+
+  transition:
+    transform 0.4s ease;
+}
+
+
+.ai-cv-builder-card:hover .cv-document {
+
+  transform:
+    rotate(0deg)
+    translateY(-8px);
+}
+
+
+/* =========================================================
+   CV HEADER
+   ========================================================= */
+
+.cv-document-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding-bottom: 20px;
+
+  border-bottom:
+    2px solid #e9d5ff;
+}
+
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.cv-avatar {
+
+  width: 48px;
+
+  height: 48px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #9333ea,
+      #7c3aed
+    );
+
+  color: white;
+
+  font-size: 22px;
+}
+
+
+/* =========================================================
+   CV LINES
+   ========================================================= */
+
+.cv-line {
+
+  width: 100%;
+
+  height: 7px;
+
+  margin-bottom: 8px;
+
+  border-radius: 10px;
+
+  background:
+    #ddd6fe;
+}
+
+
+.cv-line.large {
+
+  width: 125px;
+
+  height: 10px;
+
+  background:
+    #7c3aed;
+}
+
+
+.cv-line.medium {
+
+  width: 90px;
+}
+
+
+.cv-line.short {
+
+  width: 60%;
+
+}
+
+
+.cv-line.title {
+
+  width: 75px;
+
+  height: 8px;
+
+  margin-bottom: 13px;
+
+  background:
+    #9333ea;
+}
+
+
+/* =========================================================
+   CV SECTIONS
+   ========================================================= */
+
+.cv-document-section {
+
+  padding-top: 20px;
+}
+
+
+/* =========================================================
+   AI SPARKLE
+   ========================================================= */
+
+.ai-sparkle {
+
+  position: absolute;
+
+  right: -22px;
+
+  top: -22px;
+
+  width: 55px;
+
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #a855f7,
+      #7c3aed
+    );
+
+  font-size: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.45);
+
+  animation:
+    aiCvFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes aiCvFloat {
+
+  0%,
+  100% {
+
+    transform:
+      translateY(0)
+      rotate(0deg);
+  }
+
+  50% {
+
+    transform:
+      translateY(-8px)
+      rotate(5deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  .ai-cv-builder-card {
+
+    padding: 45px 35px;
+
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+
+  .ai-cv-builder-content {
+
+    max-width: 100%;
+  }
+
+
+  .ai-cv-builder-content > p {
+
+    margin-left: auto;
+
+    margin-right: auto;
+  }
+
+
+  .ai-cv-builder-features {
+
+    justify-content: center;
+  }
+
+
+  .ai-cv-builder-visual {
+
+    width: 100%;
+
+    min-width: 0;
+
+    margin-top: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .ai-cv-builder-section {
+
+    margin-top: 25px;
+
+    padding: 0;
+  }
+
+
+  .ai-cv-builder-card {
+
+    padding: 35px 22px;
+
+    border-radius: 24px;
+
+    gap: 30px;
+  }
+
+
+  .ai-cv-builder-content h2 {
+
+    font-size: 30px;
+
+    letter-spacing: -0.5px;
+  }
+
+
+  .ai-cv-builder-content > p {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+  }
+
+
+  .ai-cv-builder-features {
+
+    gap: 8px;
+  }
+
+
+  .ai-cv-builder-features span {
+
+    font-size: 12px;
+
+    padding: 7px 10px;
+  }
+
+
+  .ai-cv-builder-btn {
+
+    width: 100%;
+
+    padding: 14px 20px;
+  }
+
+
+  .cv-document {
+
+    width: 230px;
+
+    min-height: 285px;
+  }
+
 }
 
 /* RESPONSIVE */

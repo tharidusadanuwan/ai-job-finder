@@ -1,79 +1,181 @@
 from fastapi import APIRouter, UploadFile, File
+
 import fitz  # PyMuPDF
 import re
 
-router = APIRouter(prefix="/ats", tags=["ATS Checker"])
+
+router = APIRouter(
+    prefix="/ats",
+    tags=["ATS Checker"]
+)
 
 
-# ================= READ PDF =================
-def extract_text_from_pdf(file):
+# ============================================================
+# READ PDF
+# ============================================================
 
-    pdf = fitz.open(stream=file.file.read(), filetype="pdf")
+async def extract_text_from_pdf(file: UploadFile):
+
+    contents = await file.read()
+
+    pdf = fitz.open(
+        stream=contents,
+        filetype="pdf"
+    )
 
     text = ""
 
     for page in pdf:
+
         text += page.get_text()
+
+    pdf.close()
 
     return text
 
 
-# ================= ATS CHECK =================
+# ============================================================
+# ATS CHECK
+# ============================================================
+
 @router.post("/check")
-async def check_ats(file: UploadFile = File(...)):
+async def check_ats(
+    file: UploadFile = File(...)
+):
 
-    text = extract_text_from_pdf(file)
+    try:
 
-    text_lower = text.lower()
+        # ====================================================
+        # FILE VALIDATION
+        # ====================================================
 
-    score = 50
+        if not file.filename.lower().endswith(".pdf"):
 
-    suggestions = []
+            return {
+                "error": "Please upload a PDF CV."
+            }
 
-    keywords = [
-        "python",
-        "react",
-        "sql",
-        "javascript",
-        "api",
-        "git",
-        "html",
-        "css"
-    ]
+        # ====================================================
+        # EXTRACT TEXT
+        # ====================================================
 
-    found_keywords = []
+        text = await extract_text_from_pdf(file)
 
-    for keyword in keywords:
+        text_lower = text.lower()
 
-        if keyword in text_lower:
-            score += 5
-            found_keywords.append(keyword)
+        # ====================================================
+        # INITIAL SCORE
+        # ====================================================
 
-    # CONTACT INFO
-    if re.search(r'@\w+', text):
-        score += 10
-    else:
-        suggestions.append("Add email address")
+        score = 50
 
-    # PHONE
-    if re.search(r'\d{10}', text):
-        score += 10
-    else:
-        suggestions.append("Add phone number")
+        suggestions = []
 
-    # LIMIT SCORE
-    if score > 100:
-        score = 100
+        # ====================================================
+        # IMPORTANT KEYWORDS
+        # ====================================================
 
-    # ATS STATUS
-    ats_status = "ATS Friendly"
+        keywords = [
 
-    if score < 70:
-        ats_status = "Needs Improvement"
+            "python",
+            "react",
+            "sql",
+            "javascript",
+            "api",
+            "git",
+            "html",
+            "css"
 
-    return {
-        "ats_score": score,
-        "status": ats_status,
-        "found_keywords": found_keywords,
-        "suggestions": suggestions
-    }
+        ]
+
+        found_keywords = []
+
+        # ====================================================
+        # KEYWORD CHECK
+        # ====================================================
+
+        for keyword in keywords:
+
+            if keyword in text_lower:
+
+                score += 5
+
+                found_keywords.append(keyword)
+
+        # ====================================================
+        # EMAIL CHECK
+        # ====================================================
+
+        email_pattern = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+
+        if re.search(email_pattern, text):
+
+            score += 10
+
+        else:
+
+            suggestions.append(
+                "Add a professional email address."
+            )
+
+        # ====================================================
+        # PHONE CHECK
+        # ====================================================
+
+        phone_pattern = r"(?:\+?\d[\d\s().-]{8,}\d)"
+
+        if re.search(phone_pattern, text):
+
+            score += 10
+
+        else:
+
+            suggestions.append(
+                "Add a phone number."
+            )
+
+        # ====================================================
+        # LIMIT SCORE TO 100%
+        # ====================================================
+
+        score = min(score, 100)
+
+        # ====================================================
+        # ATS STATUS
+        # ====================================================
+
+        if score >= 80:
+
+            ats_status = "Excellent ATS Score"
+
+        elif score >= 70:
+
+            ats_status = "ATS Friendly"
+
+        else:
+
+            ats_status = "Needs Improvement"
+
+        # ====================================================
+        # RETURN RESULT
+        # ====================================================
+
+        return {
+
+            "ats_score": score,
+
+            "status": ats_status,
+
+            "found_keywords": found_keywords,
+
+            "suggestions": suggestions
+
+        }
+
+    except Exception as e:
+
+        return {
+
+            "error": str(e)
+
+        }

@@ -10,64 +10,88 @@ from backend.database.models import Job, Application
 from backend.services.pdf_service import extract_text_from_pdf
 from backend.services.docx_service import extract_docx_text
 
-import shutil
-import os
 
 router = APIRouter(
     prefix="/jobs",
     tags=["Jobs"]
 )
 
-# ================= FIND MATCHING JOBS =================
+
+# ============================================================
+# FIND MATCHING JOBS
+# ============================================================
 
 @router.post("/find-matching-jobs")
 async def find_matching_jobs(
     file: UploadFile = File(...)
 ):
 
+    db: Session = SessionLocal()
+
     try:
 
         text = ""
 
-        # ================= PDF =================
+        # ====================================================
+        # PDF
+        # ====================================================
 
-        if file.filename.endswith(".pdf"):
+        if file.filename.lower().endswith(".pdf"):
 
             contents = await file.read()
 
             text = extract_text_from_pdf(contents)
 
-        # ================= DOCX =================
+        # ====================================================
+        # DOCX
+        # ====================================================
 
-        elif file.filename.endswith(".docx"):
+        elif file.filename.lower().endswith(".docx"):
 
             text = await extract_docx_text(file)
 
-        # ================= TXT =================
+        # ====================================================
+        # TXT
+        # ====================================================
 
-        elif file.filename.endswith(".txt"):
+        elif file.filename.lower().endswith(".txt"):
 
             contents = await file.read()
 
             text = contents.decode("utf-8")
 
-        # ================= LOWERCASE =================
+        # ====================================================
+        # UNSUPPORTED FILE
+        # ====================================================
+
+        else:
+
+            return {
+                "error": "Unsupported file format. Please upload PDF, DOCX, or TXT."
+            }
+
+        # ====================================================
+        # LOWERCASE CV TEXT
+        # ====================================================
 
         text = text.lower()
 
-        # ================= DATABASE =================
-
-        db: Session = SessionLocal()
+        # ====================================================
+        # DATABASE
+        # ONLY OPEN JOBS
+        # ====================================================
 
         jobs = db.query(Job).filter(
-            Job.status == "open"
-            ).all()
+            Job.status.ilike("open")
+        ).all()
 
         matched_jobs = []
 
         detected_skills = []
 
-        # ================= MATCHING =================
+        # ====================================================
+        # MATCHING
+        # ====================================================
 
         for job in jobs:
 
@@ -75,7 +99,9 @@ async def find_matching_jobs(
 
             matched_skill_list = []
 
-            # ================= SKILLS =================
+            # =================================================
+            # JOB SKILLS
+            # =================================================
 
             if job.skills:
 
@@ -84,6 +110,13 @@ async def find_matching_jobs(
                 for skill in job_skills:
 
                     skill = skill.strip()
+
+                    if not skill:
+                        continue
+
+                    # =========================================
+                    # CHECK SKILL IN CV
+                    # =========================================
 
                     if skill in text:
 
@@ -95,21 +128,31 @@ async def find_matching_jobs(
 
                             detected_skills.append(skill)
 
-            # ================= LIMIT SCORE 100 =================
+            # =================================================
+            # LIMIT SCORE TO 100%
+            # =================================================
 
             score = min(score, 100)
 
-            # ================= ONLY MATCHED JOBS =================
+            # =================================================
+            # ONLY RETURN MATCHED JOBS
+            # =================================================
 
             if score > 0:
 
-                # ================= APPLICATION COUNT =================
+                # =============================================
+                # APPLICATION COUNT
+                # =============================================
 
                 application_count = db.query(
                     Application
                 ).filter(
                     Application.job_id == job.id
                 ).count()
+
+                # =============================================
+                # ADD MATCHED JOB
+                # =============================================
 
                 matched_jobs.append({
 
@@ -139,14 +182,18 @@ async def find_matching_jobs(
 
                 })
 
-        # ================= SORT BY MATCH SCORE =================
+        # ====================================================
+        # SORT BY MATCH SCORE
+        # ====================================================
 
         matched_jobs.sort(
             key=lambda x: x["match_score"],
             reverse=True
         )
 
-        # ================= RETURN =================
+        # ====================================================
+        # RETURN RESULT
+        # ====================================================
 
         return {
 
