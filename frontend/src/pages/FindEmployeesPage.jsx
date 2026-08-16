@@ -3,6 +3,24 @@ import axios from "axios";
 
 import "../styles/uploadcv-jobresults.css";
 
+
+/*
+ * ============================================================
+ * PRODUCTION BACKEND API
+ * ============================================================
+ *
+ * Local development:
+ * http://127.0.0.1:8000
+ *
+ * Production:
+ * https://ai-job-finder-1tyq.onrender.com
+ *
+ */
+
+const API_BASE =
+  "https://ai-job-finder-1tyq.onrender.com";
+
+
 export default function FindEmployeesPage({ setView }) {
 
   // ============================================================
@@ -100,6 +118,7 @@ export default function FindEmployeesPage({ setView }) {
       userId ||
       getStoredUserId();
 
+
     // --------------------------------------------
     // USER ID CHECK
     // --------------------------------------------
@@ -116,6 +135,7 @@ export default function FindEmployeesPage({ setView }) {
 
     }
 
+
     try {
 
       console.log(
@@ -123,15 +143,24 @@ export default function FindEmployeesPage({ setView }) {
         id
       );
 
+
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
+
       const res =
         await axios.get(
-          `http://127.0.0.1:8000/jobs/all-jobs/${id}`
+          `${API_BASE}/jobs/all-jobs/${id}`
         );
+
 
       console.log(
         "USER JOBS RESPONSE:",
         res.data
       );
+
 
       // ========================================================
       // SORT OPEN JOBS FIRST
@@ -141,6 +170,7 @@ export default function FindEmployeesPage({ setView }) {
         Array.isArray(res.data)
           ? res.data
           : [];
+
 
       const sortedJobs =
         [...jobsData].sort((a, b) => {
@@ -154,6 +184,7 @@ export default function FindEmployeesPage({ setView }) {
 
           }
 
+
           if (
             a.status?.toLowerCase() !== "open" &&
             b.status?.toLowerCase() === "open"
@@ -163,11 +194,16 @@ export default function FindEmployeesPage({ setView }) {
 
           }
 
+
           return 0;
 
         });
 
-      setJobs(sortedJobs);
+
+      setJobs(
+        sortedJobs
+      );
+
 
     } catch (err) {
 
@@ -175,6 +211,7 @@ export default function FindEmployeesPage({ setView }) {
         "FETCH JOBS ERROR:",
         err
       );
+
 
       console.error(
         "BACKEND RESPONSE:",
@@ -198,6 +235,7 @@ export default function FindEmployeesPage({ setView }) {
 
     const currentUserId =
       getStoredUserId();
+
 
     console.log(
       "POST JOB USER ID:",
@@ -317,12 +355,19 @@ export default function FindEmployeesPage({ setView }) {
       console.log(
         "POSTING JOB:",
         {
-          company: company.trim(),
-          description: description.trim(),
-          user_id: currentUserId,
-          file: file
-            ? file.name
-            : null
+          company:
+            company.trim(),
+
+          description:
+            description.trim(),
+
+          user_id:
+            currentUserId,
+
+          file:
+            file
+              ? file.name
+              : null
         }
       );
 
@@ -333,14 +378,18 @@ export default function FindEmployeesPage({ setView }) {
 
       const response =
         await axios.post(
-          "http://127.0.0.1:8000/jobs/add-job",
+
+          `${API_BASE}/jobs/add-job`,
+
           formData,
+
           {
             headers: {
               "Content-Type":
                 "multipart/form-data"
             }
           }
+
         );
 
 
@@ -378,12 +427,14 @@ export default function FindEmployeesPage({ setView }) {
         currentUserId
       );
 
+
     } catch (err) {
 
       console.error(
         "POST JOB ERROR:",
         err
       );
+
 
       console.error(
         "BACKEND RESPONSE:",
@@ -428,23 +479,35 @@ export default function FindEmployeesPage({ setView }) {
 
     try {
 
+
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
+
       await axios.delete(
-        `http://127.0.0.1:8000/jobs/delete-job/${id}`
+        `${API_BASE}/jobs/delete-job/${id}`
       );
 
 
-      // Refresh jobs
+      // ========================================================
+      // REFRESH JOBS
+      // ========================================================
 
       const currentUserId =
         getStoredUserId();
+
 
       await fetchJobs(
         currentUserId
       );
 
 
-      // Close popup if deleted job
-      // was currently selected
+      // ========================================================
+      // CLOSE POPUP IF DELETED JOB
+      // WAS CURRENTLY SELECTED
+      // ========================================================
 
       if (
         selectedJob?.id === id
@@ -454,6 +517,7 @@ export default function FindEmployeesPage({ setView }) {
 
       }
 
+
     } catch (err) {
 
       console.error(
@@ -461,10 +525,12 @@ export default function FindEmployeesPage({ setView }) {
         err
       );
 
+
       console.error(
         "BACKEND RESPONSE:",
         err.response?.data
       );
+
 
       alert(
         err.response?.data?.detail ||

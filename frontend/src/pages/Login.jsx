@@ -1,5 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
+
+import API from "../services/api";
 
 import "../styles/loginandregister.css";
 
@@ -61,10 +62,22 @@ export default function Login({
       // ========================================================
       // LOGIN API
       // ========================================================
+      //
+      // API comes from:
+      //
+      // ../services/api.js
+      //
+      // Local:
+      // http://127.0.0.1:8000
+      //
+      // Production:
+      // https://ai-job-finder-1tyq.onrender.com
+      //
+      // ========================================================
 
       const res =
-        await axios.post(
-          "http://127.0.0.1:8000/auth/login",
+        await API.post(
+          "/auth/login",
           {
             username:
               username.trim(),

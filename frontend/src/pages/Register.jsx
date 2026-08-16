@@ -1,5 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
+
+import API from "../services/api";
 
 import "../styles/loginandregister.css";
 
@@ -11,12 +12,16 @@ export default function Register({ setToken }) {
   // NEW ROLE
   const [role, setRole] = useState("candidate");
 
+  // ============================================================
+  // REGISTER
+  // ============================================================
+
   const register = async () => {
 
     try {
 
-      const res = await axios.post(
-        "http://127.0.0.1:8000/auth/register",
+      const res = await API.post(
+        "/auth/register",
         {
           username,
           password,
@@ -24,37 +29,99 @@ export default function Register({ setToken }) {
         }
       );
 
-      // SAVE LOGIN
-      localStorage.setItem(
-        "token",
-        res.data.access_token
-      );
+      // ========================================================
+      // SAVE LOGIN TOKEN
+      // ========================================================
+
+      if (res.data?.access_token) {
+
+        localStorage.setItem(
+          "token",
+          res.data.access_token
+        );
+
+      }
+
+      // ========================================================
+      // SAVE USERNAME
+      // ========================================================
 
       localStorage.setItem(
         "username",
         username
       );
 
+      // ========================================================
+      // SAVE ROLE
+      // ========================================================
+
       localStorage.setItem(
         "role",
         role
       );
 
-      setToken(res.data.access_token);
+      // ========================================================
+      // SAVE USER ID
+      // ========================================================
 
-      alert("Account created successfully!");
+      if (
+        res.data?.user_id !== undefined &&
+        res.data?.user_id !== null
+      ) {
+
+        localStorage.setItem(
+          "user_id",
+          String(res.data.user_id)
+        );
+
+      }
+
+      // ========================================================
+      // UPDATE AUTH STATE
+      // ========================================================
+
+      if (res.data?.access_token) {
+
+        setToken(
+          res.data.access_token
+        );
+
+      }
+
+      alert(
+        "Account created successfully!"
+      );
 
     } catch (err) {
 
-      console.log(err);
+      console.log(
+        "REGISTRATION ERROR:",
+        err
+      );
 
-      alert("Registration failed");
+      console.log(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
+
+      const errorMessage =
+        err.response?.data?.detail ||
+        "Registration failed";
+
+      alert(
+        errorMessage
+      );
+
     }
   };
 
   return (
 
     <div className="auth-card">
+
+      {/* ======================================================
+          HEADER
+      ====================================================== */}
 
       <div className="auth-header">
 
@@ -68,18 +135,35 @@ export default function Register({ setToken }) {
 
       </div>
 
+
+      {/* ======================================================
+          TITLE
+      ====================================================== */}
+
       <h2 className="title">
         Create Account 🚀
       </h2>
+
+
+      {/* ======================================================
+          USERNAME
+      ====================================================== */}
 
       <input
         className="auth-input"
         placeholder="Username"
         value={username}
         onChange={(e) =>
-          setUsername(e.target.value)
+          setUsername(
+            e.target.value
+          )
         }
       />
+
+
+      {/* ======================================================
+          PASSWORD
+      ====================================================== */}
 
       <input
         className="auth-input"
@@ -87,18 +171,27 @@ export default function Register({ setToken }) {
         placeholder="Password"
         value={password}
         onChange={(e) =>
-          setPassword(e.target.value)
+          setPassword(
+            e.target.value
+          )
         }
       />
 
-      {/* ROLE SELECT */}
+
+      {/* ======================================================
+          ROLE SELECT
+      ====================================================== */}
+
       <select
         className="auth-input"
         value={role}
         onChange={(e) =>
-          setRole(e.target.value)
+          setRole(
+            e.target.value
+          )
         }
       >
+
         <option value="candidate">
           Candidate
         </option>
@@ -106,7 +199,13 @@ export default function Register({ setToken }) {
         <option value="employer">
           Employer
         </option>
+
       </select>
+
+
+      {/* ======================================================
+          REGISTER BUTTON
+      ====================================================== */}
 
       <button
         className="auth-button"
@@ -116,5 +215,7 @@ export default function Register({ setToken }) {
       </button>
 
     </div>
+
   );
+
 }

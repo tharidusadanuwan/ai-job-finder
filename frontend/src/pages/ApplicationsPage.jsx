@@ -3,9 +3,29 @@ import axios from "axios";
 
 import "../styles/Applications.css";
 
+
+/*
+ * ============================================================
+ * PRODUCTION BACKEND API
+ * ============================================================
+ *
+ * Local development:
+ * http://127.0.0.1:8000
+ *
+ * Production:
+ * https://ai-job-finder-1tyq.onrender.com
+ *
+ */
+
+const API_BASE =
+  "https://ai-job-finder-1tyq.onrender.com";
+
+
 export default function ApplicationsPage() {
 
-  // ================= STATES =================
+  // ============================================================
+  // STATES
+  // ============================================================
 
   const [applications, setApplications] =
     useState([]);
@@ -16,69 +36,155 @@ export default function ApplicationsPage() {
   const [selectedApp, setSelectedApp] =
     useState(null);
 
-  // ================= JOB ID =================
+
+  // ============================================================
+  // JOB ID
+  // ============================================================
 
   const jobId =
-    localStorage.getItem("selected_job_id");
+    localStorage.getItem(
+      "selected_job_id"
+    );
 
-  // ================= LOAD =================
+
+  // ============================================================
+  // LOAD
+  // ============================================================
 
   useEffect(() => {
 
-    fetchApplications();
+    if (jobId) {
 
-  }, []);
+      fetchApplications();
 
-  // ================= FETCH APPLICATIONS =================
+    }
+
+  }, [jobId]);
+
+
+  // ============================================================
+  // FETCH APPLICATIONS
+  // ============================================================
 
   const fetchApplications = async () => {
 
     try {
 
-      const res = await axios.get(
-        `http://127.0.0.1:8000/jobs/job-applications/${jobId}`
+      console.log(
+        "FETCHING APPLICATIONS FOR JOB:",
+        jobId
       );
 
-      // ================= NEW RESPONSE =================
+
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
+
+      const res =
+        await axios.get(
+          `${API_BASE}/jobs/job-applications/${jobId}`
+        );
+
+
+      console.log(
+        "APPLICATIONS RESPONSE:",
+        res.data
+      );
+
+
+      // ========================================================
+      // RESPONSE DATA
+      // ========================================================
 
       setApplications(
-        res.data.applications
+        res.data.applications || []
       );
 
+
       setJobData(
-        res.data.job
+        res.data.job || null
       );
+
 
     } catch (err) {
 
-      console.log(err);
+      console.error(
+        "FETCH APPLICATIONS ERROR:",
+        err
+      );
+
+
+      console.error(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
 
     }
 
   };
 
-  // ================= UPDATE JOB STATUS =================
+
+  // ============================================================
+  // UPDATE JOB STATUS
+  // ============================================================
 
   const updateJobStatus = async (status) => {
 
     try {
 
+      console.log(
+        "UPDATING JOB STATUS:",
+        status
+      );
+
+
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
+
       await axios.put(
-        `http://127.0.0.1:8000/jobs/update-job-status/${jobId}`,
+
+        `${API_BASE}/jobs/update-job-status/${jobId}`,
+
         {
           status: status
         }
+
       );
 
-      fetchApplications();
+
+      // ========================================================
+      // REFRESH APPLICATION DATA
+      // ========================================================
+
+      await fetchApplications();
+
 
     } catch (err) {
 
-      console.log(err);
+      console.error(
+        "UPDATE JOB STATUS ERROR:",
+        err
+      );
+
+
+      console.error(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
 
     }
 
   };
+
+
+  // ============================================================
+  // RENDER
+  // ============================================================
 
   return (
 
@@ -86,7 +192,10 @@ export default function ApplicationsPage() {
 
       <div className="applications-layout">
 
-        {/* ================= LEFT SIDE ================= */}
+
+        {/* ====================================================
+            LEFT SIDE
+        ==================================================== */}
 
         <div className="left-section">
 
@@ -95,6 +204,7 @@ export default function ApplicationsPage() {
             <h2>
               Application Section 📬
             </h2>
+
 
             {applications?.length === 0 ? (
 
@@ -114,6 +224,7 @@ export default function ApplicationsPage() {
                   }
                 >
 
+
                   {/* ================= TOP ================= */}
 
                   <div className="application-top">
@@ -122,6 +233,7 @@ export default function ApplicationsPage() {
                       {app.name}
                     </h3>
 
+
                     <span className="score-text">
 
                       {app.match_score || 0}%
@@ -129,6 +241,7 @@ export default function ApplicationsPage() {
                     </span>
 
                   </div>
+
 
                   {/* ================= BAR ================= */}
 
@@ -143,6 +256,7 @@ export default function ApplicationsPage() {
 
                   </div>
 
+
                   {/* ================= REASON ================= */}
 
                   <p className="mini-reason">
@@ -151,6 +265,7 @@ export default function ApplicationsPage() {
                       "Good skill match"}
 
                   </p>
+
 
                 </div>
 
@@ -162,11 +277,15 @@ export default function ApplicationsPage() {
 
         </div>
 
-        {/* ================= RIGHT SIDE ================= */}
+
+        {/* ====================================================
+            RIGHT SIDE
+        ==================================================== */}
 
         <div className="right-section">
 
           <div className="job-box">
+
 
             {/* ================= TITLE ================= */}
 
@@ -176,6 +295,7 @@ export default function ApplicationsPage() {
                 "Job Title"}
 
             </h2>
+
 
             {/* ================= STATUS ================= */}
 
@@ -189,11 +309,13 @@ export default function ApplicationsPage() {
                 }
               >
 
-                {jobData?.status || "open"}
+                {jobData?.status ||
+                  "open"}
 
               </span>
 
             </div>
+
 
             {/* ================= BUTTONS ================= */}
 
@@ -208,6 +330,7 @@ export default function ApplicationsPage() {
                 Open
               </button>
 
+
               <button
                 className="close-btn-status"
                 onClick={() =>
@@ -219,21 +342,25 @@ export default function ApplicationsPage() {
 
             </div>
 
+
             {/* ================= COUNT ================= */}
 
             <div className="count-box">
 
               <h3>
 
-                {jobData?.application_count || 0}
+                {jobData?.application_count ||
+                  0}
 
               </h3>
+
 
               <p>
                 Total Applications
               </p>
 
             </div>
+
 
             {/* ================= SKILLS ================= */}
 
@@ -242,6 +369,7 @@ export default function ApplicationsPage() {
               <h3>
                 Job Skills
               </h3>
+
 
               <div className="skills-list">
 
@@ -264,19 +392,26 @@ export default function ApplicationsPage() {
 
             </div>
 
+
           </div>
 
         </div>
 
       </div>
 
-      {/* ================= POPUP ================= */}
+
+      {/* ======================================================
+          POPUP
+      ====================================================== */}
 
       {selectedApp && (
 
         <div className="popup-overlay">
 
           <div className="popup-card">
+
+
+            {/* ================= CLOSE ================= */}
 
             <button
               className="popup-close"
@@ -287,9 +422,15 @@ export default function ApplicationsPage() {
               ✖
             </button>
 
+
+            {/* ================= TITLE ================= */}
+
             <h2>
               Candidate Details
             </h2>
+
+
+            {/* ================= DETAILS ================= */}
 
             <div className="popup-details">
 
@@ -300,9 +441,11 @@ export default function ApplicationsPage() {
                 </strong>
 
                 {" "}
+
                 {selectedApp.name}
 
               </p>
+
 
               <p>
 
@@ -311,9 +454,11 @@ export default function ApplicationsPage() {
                 </strong>
 
                 {" "}
+
                 {selectedApp.email}
 
               </p>
+
 
               <p>
 
@@ -322,11 +467,14 @@ export default function ApplicationsPage() {
                 </strong>
 
                 {" "}
-                {selectedApp.match_score || 0}%
+
+                {selectedApp.match_score ||
+                  0}%
 
               </p>
 
             </div>
+
 
             {/* ================= MATCH BAR ================= */}
 
@@ -341,6 +489,7 @@ export default function ApplicationsPage() {
 
             </div>
 
+
             {/* ================= MATCH REASON ================= */}
 
             <div className="reason-box">
@@ -348,6 +497,7 @@ export default function ApplicationsPage() {
               <h3>
                 AI Match Reason
               </h3>
+
 
               <p>
 
@@ -358,6 +508,7 @@ export default function ApplicationsPage() {
 
             </div>
 
+
             {/* ================= SKILLS ================= */}
 
             <div className="skills-box">
@@ -365,6 +516,7 @@ export default function ApplicationsPage() {
               <h3>
                 Candidate Skills
               </h3>
+
 
               <div className="skills-list">
 
@@ -387,6 +539,7 @@ export default function ApplicationsPage() {
 
             </div>
 
+
           </div>
 
         </div>
@@ -396,4 +549,5 @@ export default function ApplicationsPage() {
     </div>
 
   );
+
 }

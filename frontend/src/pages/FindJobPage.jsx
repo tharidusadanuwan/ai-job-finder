@@ -3,6 +3,24 @@ import axios from "axios";
 
 import "../styles/findjob.css";
 
+
+/*
+ * ============================================================
+ * PRODUCTION BACKEND API
+ * ============================================================
+ *
+ * Local development:
+ * http://127.0.0.1:8000
+ *
+ * Production:
+ * https://ai-job-finder-1tyq.onrender.com
+ *
+ */
+
+const API_BASE =
+  "https://ai-job-finder-1tyq.onrender.com";
+
+
 export default function FindJobPage() {
 
   // ================= STATES =================
@@ -24,10 +42,12 @@ export default function FindJobPage() {
   const [selectedJob, setSelectedJob] =
     useState(null);
 
+
   // ================= USER =================
 
   const userId =
     localStorage.getItem("user_id");
+
 
   // ================= LOAD APPLIED JOBS =================
 
@@ -41,6 +61,7 @@ export default function FindJobPage() {
 
   }, [userId]);
 
+
   // ================= FETCH APPLIED JOBS =================
 
   const fetchAppliedJobs = async () => {
@@ -48,16 +69,29 @@ export default function FindJobPage() {
     try {
 
       const res = await axios.get(
-        `http://127.0.0.1:8000/jobs/user-applications/${userId}`
+        `${API_BASE}/jobs/user-applications/${userId}`
       );
 
-      setAppliedJobs(res.data);
+      setAppliedJobs(
+        res.data
+      );
 
     } catch (err) {
 
-      console.log(err);
+      console.log(
+        "FETCH APPLIED JOBS ERROR:",
+        err
+      );
+
+      console.log(
+        "BACKEND RESPONSE:",
+        err.response?.data
+      );
+
     }
+
   };
+
 
   // ================= UPLOAD CV =================
 
@@ -65,47 +99,71 @@ export default function FindJobPage() {
 
     if (!file) {
 
-      alert("Please upload CV");
+      alert(
+        "Please upload CV"
+      );
 
       return;
+
     }
+
 
     if (!userId) {
 
-      alert("Please login again");
+      alert(
+        "Please login again"
+      );
 
       return;
+
     }
+
 
     try {
 
       setLoading(true);
 
+
       const formData =
         new FormData();
 
-      formData.append("file", file);
+
+      formData.append(
+        "file",
+        file
+      );
+
 
       formData.append(
         "user_id",
         userId
       );
 
-      const res = await axios.post(
-        "http://127.0.0.1:8000/jobs/find-matching-jobs",
-        formData,
-        {
-          headers: {
-            "Content-Type":
-              "multipart/form-data"
+
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
+
+      const res =
+        await axios.post(
+          `${API_BASE}/jobs/find-matching-jobs`,
+          formData,
+          {
+            headers: {
+              "Content-Type":
+                "multipart/form-data"
+            }
           }
-        }
-      );
+        );
+
 
       console.log(
         "MATCHING RESPONSE:",
         res.data
       );
+
 
       // ================= MATCHED JOBS =================
 
@@ -113,80 +171,143 @@ export default function FindJobPage() {
         res.data.jobs || []
       );
 
+
       // ================= SKILLS =================
 
       setSkills(
         res.data.skills || []
       );
 
-      alert("CV uploaded successfully!");
+
+      alert(
+        "CV uploaded successfully!"
+      );
+
 
     } catch (err) {
 
-      console.log(err);
+      console.log(
+        "UPLOAD CV ERROR:",
+        err
+      );
 
-      alert("Failed to process CV");
+      console.log(
+        "BACKEND ERROR:",
+        err.response?.data
+      );
+
+
+      alert(
+        err.response?.data?.detail ||
+        "Failed to process CV"
+      );
+
 
     } finally {
 
       setLoading(false);
+
     }
+
   };
+
 
   // ================= APPLY JOB =================
 
-const applyJob = async (job) => {
+  const applyJob = async (job) => {
 
-  try {
+    try {
 
-    console.log("APPLYING JOB:", job);
+      console.log(
+        "APPLYING JOB:",
+        job
+      );
 
-    const payload = {
 
-      user_id: Number(userId),
+      const payload = {
 
-      match_score: Number(
-        job.match_score || 0
-      ),
+        user_id:
+          Number(userId),
 
-      match_reason:
-        "Matched skills: " +
-        (
-          Array.isArray(job.matched_skills)
-            ? job.matched_skills.join(", ")
-            : "Skill matched"
-        )
+        match_score:
+          Number(
+            job.match_score || 0
+          ),
 
-    };
+        match_reason:
+          "Matched skills: " +
+          (
+            Array.isArray(
+              job.matched_skills
+            )
+              ? job.matched_skills.join(", ")
+              : "Skill matched"
+          )
 
-    console.log("PAYLOAD:", payload);
+      };
 
-    const res = await axios.post(
 
-      `http://127.0.0.1:8000/jobs/apply-job/${job.id}`,
+      console.log(
+        "PAYLOAD:",
+        payload
+      );
 
-      payload
 
-    );
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       */
 
-    console.log("APPLY RESPONSE:", res.data);
+      const res =
+        await axios.post(
 
-    alert("Applied successfully!");
+          `${API_BASE}/jobs/apply-job/${job.id}`,
 
-    fetchAppliedJobs();
+          payload
 
-  } catch (err) {
+        );
 
-    console.log("APPLY ERROR:", err);
 
-    console.log(
-      "BACKEND ERROR:",
-      err.response?.data
-    );
+      console.log(
+        "APPLY RESPONSE:",
+        res.data
+      );
 
-    alert("Apply failed");
-  }
-};
+
+      alert(
+        "Applied successfully!"
+      );
+
+
+      fetchAppliedJobs();
+
+
+    } catch (err) {
+
+      console.log(
+        "APPLY ERROR:",
+        err
+      );
+
+
+      console.log(
+        "BACKEND ERROR:",
+        err.response?.data
+      );
+
+
+      alert(
+        err.response?.data?.detail ||
+        "Apply failed"
+      );
+
+    }
+
+  };
+
+
+  // ================= RETURN =================
 
   return (
 
@@ -196,9 +317,11 @@ const applyJob = async (job) => {
 
       <div className="findjob-layout">
 
+
         {/* ================= LEFT SIDE ================= */}
 
         <div className="left-side">
+
 
           {/* ================= UPLOAD CV ================= */}
 
@@ -208,10 +331,12 @@ const applyJob = async (job) => {
               Upload CV 📄
             </h2>
 
+
             <p className="upload-text">
               Upload your CV and find
               real matching jobs
             </p>
+
 
             <input
               type="file"
@@ -223,16 +348,20 @@ const applyJob = async (job) => {
               }
             />
 
+
             <button
               onClick={uploadCV}
               disabled={loading}
             >
+
               {loading
                 ? "AI Processing..."
                 : "Upload CV"}
+
             </button>
 
           </div>
+
 
           {/* ================= JOB MATCHES ================= */}
 
@@ -241,6 +370,7 @@ const applyJob = async (job) => {
             <h2>
               Job Matches 💼
             </h2>
+
 
             {matchedJobs.length === 0 ? (
 
@@ -260,11 +390,13 @@ const applyJob = async (job) => {
                   }
                 >
 
+
                   <div className="job-card-top">
 
                     <h3>
                       {job.job_title}
                     </h3>
+
 
                     <span className="match-badge">
 
@@ -274,11 +406,13 @@ const applyJob = async (job) => {
 
                   </div>
 
+
                   <div className="job-card-bottom">
 
                     <p>
                       {job.application_count || 0} Applications
                     </p>
+
 
                     <span
                       className={
@@ -292,6 +426,7 @@ const applyJob = async (job) => {
 
                   </div>
 
+
                 </div>
 
               ))
@@ -302,9 +437,11 @@ const applyJob = async (job) => {
 
         </div>
 
+
         {/* ================= RIGHT SIDE ================= */}
 
         <div className="right-side">
+
 
           {/* ================= SKILLS ================= */}
 
@@ -313,6 +450,7 @@ const applyJob = async (job) => {
             <h2>
               Skills 🧠
             </h2>
+
 
             {skills.length === 0 ? (
 
@@ -346,6 +484,7 @@ const applyJob = async (job) => {
 
           </div>
 
+
           {/* ================= APPLIED JOBS ================= */}
 
           <div className="applied-section">
@@ -353,6 +492,7 @@ const applyJob = async (job) => {
             <h2>
               Applied Jobs 📌
             </h2>
+
 
             {appliedJobs.length === 0 ? (
 
@@ -378,6 +518,7 @@ const applyJob = async (job) => {
                       {job.job_title}
                     </h3>
 
+
                     <span
                       className={
                         job.status === "open"
@@ -402,6 +543,7 @@ const applyJob = async (job) => {
 
       </div>
 
+
       {/* ================= POPUP ================= */}
 
       {selectedJob && (
@@ -409,6 +551,7 @@ const applyJob = async (job) => {
         <div className="popup-overlay">
 
           <div className="popup-card">
+
 
             <button
               className="close-popup"
@@ -419,38 +562,50 @@ const applyJob = async (job) => {
               ✖
             </button>
 
+
             <h2>
               {selectedJob.job_title}
             </h2>
 
+
             <div className="popup-details">
+
 
               <p>
                 <strong>Company:</strong>{" "}
                 {selectedJob.company}
               </p>
 
+
               <p>
                 <strong>Experience:</strong>{" "}
-                {selectedJob.experience || "Not specified"}
+                {selectedJob.experience ||
+                  "Not specified"}
               </p>
+
 
               <p>
                 <strong>Salary:</strong>{" "}
-                {selectedJob.salary || "Not specified"}
+                {selectedJob.salary ||
+                  "Not specified"}
               </p>
+
 
               <p>
                 <strong>Status:</strong>{" "}
                 {selectedJob.status}
               </p>
 
+
               <p>
                 <strong>Location:</strong>{" "}
-                {selectedJob.location || "Remote"}
+                {selectedJob.location ||
+                  "Remote"}
               </p>
 
+
             </div>
+
 
             <div className="description-box">
 
@@ -458,33 +613,44 @@ const applyJob = async (job) => {
 
             </div>
 
+
             <br />
+
 
             <div className="skills-list">
 
               {selectedJob.skills
                 ?.split(",")
-                .map((skill, index) => (
+                .map(
+                  (
+                    skill,
+                    index
+                  ) => (
 
-                  <span
-                    key={index}
-                    className="skill-tag"
-                  >
-                    {skill}
-                  </span>
+                    <span
+                      key={index}
+                      className="skill-tag"
+                    >
+                      {skill}
+                    </span>
 
-                ))}
+                  )
+                )}
 
             </div>
+
 
             <button
               className="apply-btn"
               onClick={() =>
-  applyJob(selectedJob)
-}
+                applyJob(
+                  selectedJob
+                )
+              }
             >
               Apply Now
             </button>
+
 
           </div>
 
@@ -493,5 +659,7 @@ const applyJob = async (job) => {
       )}
 
     </div>
+
   );
+
 }

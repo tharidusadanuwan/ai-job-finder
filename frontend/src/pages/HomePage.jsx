@@ -16,6 +16,16 @@ import "../styles/home.css";
 import "../styles/footer.css";
 
 
+/*
+ * ============================================================
+ * PRODUCTION BACKEND API
+ * ============================================================
+ */
+
+const API_BASE =
+  "https://ai-job-finder-1tyq.onrender.com";
+
+
 export default function HomePage() {
 
   // ============================================================
@@ -137,9 +147,22 @@ export default function HomePage() {
         atsFile
       );
 
+      /*
+       * ========================================================
+       * PRODUCTION API
+       * ========================================================
+       *
+       * Local:
+       * http://127.0.0.1:8000/ats/check
+       *
+       * Production:
+       * https://ai-job-finder-1tyq.onrender.com/ats/check
+       *
+       */
+
       const res =
         await axios.post(
-          "http://127.0.0.1:8000/ats/check",
+          `${API_BASE}/ats/check`,
           formData,
           {
             headers: {
@@ -158,7 +181,13 @@ export default function HomePage() {
         err
       );
 
+      console.log(
+        "ATS BACKEND RESPONSE:",
+        err.response?.data
+      );
+
       alert(
+        err.response?.data?.detail ||
         "ATS check failed"
       );
 
@@ -241,31 +270,56 @@ export default function HomePage() {
   // ============================================================
 
   const logout = () => {
-  // Clear browser authentication data
-  localStorage.removeItem("token");
-  localStorage.removeItem("username");
-  localStorage.removeItem("role");
-  localStorage.removeItem("user_id");
 
-  // Clear React authentication state
-  setToken(null);
-  setUsername("User");
+    // Clear browser authentication data
 
-  // Close user menu
-  setMenuOpen(false);
+    localStorage.removeItem(
+      "token"
+    );
 
-  // Close authentication modal if open
-  setAuthView(null);
+    localStorage.removeItem(
+      "username"
+    );
 
-  // Return to home page
-  setView("home");
+    localStorage.removeItem(
+      "role"
+    );
 
-  // Scroll to top
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-};
+    localStorage.removeItem(
+      "user_id"
+    );
+
+
+    // Clear React authentication state
+
+    setToken(null);
+
+    setUsername("User");
+
+
+    // Close user menu
+
+    setMenuOpen(false);
+
+
+    // Close authentication modal
+
+    setAuthView(null);
+
+
+    // Return to home page
+
+    setView("home");
+
+
+    // Scroll to top
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  };
 
   // ============================================================
   // NAVIGATION
@@ -376,6 +430,7 @@ export default function HomePage() {
     });
 
   };
+
 
   // ============================================================
   // RETURN
@@ -499,8 +554,6 @@ export default function HomePage() {
 
                 <div className="dropdown">
 
-
-
                   {/* EDIT PROFILE */}
 
                   <button
@@ -521,15 +574,15 @@ export default function HomePage() {
                   </button>
 
 
-
                   {/* LOGOUT */}
 
                   <button
-  className="dropdown-btn logout"
-  onClick={logout}
->
-  Logout
-</button>
+                    type="button"
+                    className="dropdown-btn logout"
+                    onClick={logout}
+                  >
+                    Logout
+                  </button>
 
                 </div>
 
@@ -557,6 +610,7 @@ export default function HomePage() {
             {/* CLOSE */}
 
             <button
+              type="button"
               className="close-btn"
               onClick={() =>
                 setAuthView(null)
@@ -590,6 +644,7 @@ export default function HomePage() {
 
 
                 <button
+                  type="button"
                   className="switch-btn"
                   onClick={() =>
                     setAuthView(
@@ -629,6 +684,7 @@ export default function HomePage() {
 
 
                 <button
+                  type="button"
                   className="switch-btn"
                   onClick={() =>
                     setAuthView(
@@ -761,6 +817,7 @@ export default function HomePage() {
                     {/* FIND JOB */}
 
                     <button
+                      type="button"
                       className="btn primary"
                       onClick={goFindJob}
                     >
@@ -771,6 +828,7 @@ export default function HomePage() {
                     {/* POST JOB */}
 
                     <button
+                      type="button"
                       className="btn secondary"
                       onClick={goEmployees}
                     >
@@ -840,6 +898,7 @@ export default function HomePage() {
                   {/* ATS BUTTON */}
 
                   <button
+                    type="button"
                     className="ats-btn"
                     onClick={() => {
 
@@ -1022,6 +1081,7 @@ export default function HomePage() {
                   ================================================= */}
 
                   <button
+                    type="button"
                     className="ai-cv-builder-btn"
                     onClick={openCVBuilder}
                   >
@@ -1214,6 +1274,7 @@ export default function HomePage() {
                 {/* FIND JOB */}
 
                 <button
+                  type="button"
                   className="about-btn primary"
                   onClick={goFindJob}
                 >
@@ -1224,6 +1285,7 @@ export default function HomePage() {
                 {/* BACK HOME */}
 
                 <button
+                  type="button"
                   className="about-btn secondary"
                   onClick={goHome}
                 >
