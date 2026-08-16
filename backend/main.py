@@ -44,29 +44,33 @@ Base.metadata.create_all(bind=engine)
 # CORS CONFIGURATION
 # ============================================================
 
-# Local development URLs
+# Local development frontend
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-    "http://postgresql://quick_job_finder_user:k9n1dD5KNkvuteXqXk12bPYj4PloIKPw@dpg-da07qojl550s73crdnb0-a/quick_job_finder",
+
+    # Production Vercel frontend
+    "https://ai-job-finder-theta.vercel.app",
 ]
 
 
-# ------------------------------------------------------------
-# PRODUCTION FRONTEND URL
-#
-# Later, when Vercel gives you your frontend URL, we can add:
-#
-# FRONTEND_URL=https://your-app.vercel.app
-#
-# to Render Environment Variables.
-# ------------------------------------------------------------
+# ============================================================
+# OPTIONAL FRONTEND URL FROM RENDER ENVIRONMENT
+# ============================================================
 
 frontend_url = os.getenv("FRONTEND_URL")
 
 if frontend_url:
-    allowed_origins.append(frontend_url)
 
+    frontend_url = frontend_url.strip().rstrip("/")
+
+    if frontend_url not in allowed_origins:
+        allowed_origins.append(frontend_url)
+
+
+# ============================================================
+# CORS MIDDLEWARE
+# ============================================================
 
 app.add_middleware(
     CORSMiddleware,
@@ -133,6 +137,7 @@ app.include_router(
 
 @app.get("/")
 def home():
+
     return {
         "message": "Quick Job Finder API running",
         "status": "success"
@@ -145,6 +150,7 @@ def home():
 
 @app.get("/health")
 def health_check():
+
     return {
         "status": "healthy"
     }
